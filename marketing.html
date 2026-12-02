@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Маркетинг, разработка и запуск обучающих программ — Ольга Ай</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/img/logo.webp" alt="Olga Ay" width="151" height="128"></a>
+    <nav class="nav" aria-label="Разделы"><a href="/marketing.html">Маркетинг и запуски</a><a href="/businessgames/">Бизнес-игры</a><a href="/ai/">ИИ-автоматизация</a><a href="/#otzyvy">Отзывы</a><a href="/#kontakty">Контакты</a></nav>
+    <a class="button head-cta" href="https://t.me/Olga_peri" target="_blank" rel="noopener">Связаться</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Меню <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="menu-veil" hidden></div>
+<aside class="menu-panel" id="menu-panel" aria-label="Меню" tabindex="-1" hidden>
+  <button class="menu-close" type="button" aria-label="Закрыть меню">×</button>
+  <nav class="menu-list"><a href="/marketing.html">Маркетинг и запуски</a><a href="/businessgames/">Бизнес-игры</a><a href="/ai/">ИИ-автоматизация</a><a href="/#otzyvy">Отзывы</a><a href="/#kontakty">Контакты</a></nav>
+  <div class="menu-foot">
+    <a class="button menu-cta" href="https://t.me/Olga_peri" target="_blank" rel="noopener">Связаться <svg class="arr" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</aside>
+<main class="wrap wip">
+  <span class="badge">Страница в разработке</span>
+  <h1>Маркетинг, разработка и запуск обучающих программ</h1>
+  <p class="text muted">Скоро здесь появится подробная информация</p>
+  <p class="text muted">А пока можно связаться со мной в Telegram</p>
+  <div class="controls" style="margin-top: var(--line)">
+    <a class="button" href="https://t.me/Olga_peri" target="_blank" rel="noopener">Написать в Telegram</a>
+    <a class="button home-btn" href="/">На главную</a>
+  </div>
+</main>
+<script>
+(()=>{const b=document.querySelector('.menu-btn'),p=document.getElementById('menu-panel'),v=document.querySelector('.menu-veil'),c=p.querySelector('.menu-close');
+const set=o=>{p.hidden=!o;v.hidden=!o;b.setAttribute('aria-expanded',o);document.body.classList.toggle('menu-open',o);if(o)p.focus();else b.focus();};
+b.addEventListener('click',()=>set(true));c.addEventListener('click',()=>set(false));v.addEventListener('click',()=>set(false));
+p.querySelectorAll('.menu-list a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)set(false);});})();
+</script>
+</body>
+</html>
