@@ -151,6 +151,8 @@ p, li { text-wrap: pretty; }
 .sp-social a:hover { background: #ffb37a; transform: translateY(-2px); }
 .sp-social svg { width: 26px; height: 26px; }
 @media (max-width: 859px) { .sp-social { justify-content: center; order: 4; } .pf-grid .pf-body .controls { order: 5; } }
+/* 19.12: на компьютере текстовые блоки шире, по ширине экрана */
+@media (min-width: 860px) { .sp-about, .sp-how-1, .sp-author-line, .g-sec .g-intro { max-width: 1000px !important; } .sp-gain-2 { max-width: 1000px !important; } }
 </style>
 </head>
 <body>
