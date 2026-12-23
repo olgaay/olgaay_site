@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карта желаний — Ольга Ай</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;600;700&family=Caveat:wght@600&display=swap">
+</head>
+<body>
+<style>
+/* Layout: шапка и светлые слои — бренд Ольги Ай (крем, сливовый, оранжевый); сказочные слои — ночное небо игры с солнцем и героями. Сайт всегда светлый по её решению 19.11, ночь — часть рисунка. */
+:root {
+  color-scheme: light;
+  --cream: #fff7ef;
+  --cream-2: #f6e5e1;
+  --plum: #6e1f3f;
+  --ink: #3a1426;
+  --ink-muted: #6b4a55;
+  --orange: #f47721;
+  --orange-ink: #c24f00;
+  --night: #170b2e;
+  --night-2: #2a1250;
+  --gold: #ffc35a;
+  --on-night: #fff3e0;
+  --on-night-muted: #d9c9ee;
+  --card: #ffffff;
+  --rule: #ecd3cf;
+  --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+  --wrap: 1120px;
+  --side: clamp(16px, 4vw, 40px);
+  --radius: 22px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font-text); font-size: 18px; line-height: 1.5; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--plum); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 1rem + 2.4vw, 2.5rem); }
+h3 { font-size: 1.12rem; }
+p { margin: 0; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--side); }
+.eyebrow { font-family: var(--font-text); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+.hand { font-family: var(--font-hand); font-weight: 600; }
+.button { display: inline-flex; align-items: center; gap: .5em; min-height: 48px; padding: .7em 1.4em; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid transparent; font-family: var(--font-text); font-size: 1rem; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.button:hover { transform: translateY(-2px); }
+.btn-orange { background: var(--orange); color: var(--ink); }
+.btn-plum { background: var(--plum); color: var(--cream); }
+.btn-ghost-night { border-color: var(--gold); color: var(--on-night); background: transparent; }
+.arr { width: 1em; height: 1em; }
+
+/* Шапка — как на сайтах Ольги */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: #2a1238; border-bottom: 1px solid rgba(255,247,239,.14); }
+.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+.logo img { width: 76px; height: auto; }
+.nav { display: flex; gap: 16px; margin-left: auto; flex-wrap: nowrap; white-space: nowrap; }
+.nav a { text-decoration: none; color: var(--on-night); font-weight: 600; font-size: .9rem; }
+.nav a:hover { color: #ffb37a; }
+.head-cta { min-height: 42px; padding: .5em 1.1em; }
+.menu-btn { display: none; align-items: center; gap: 12px; min-height: 44px; margin-left: auto; padding: 0 4px; background: none; border: 0; color: var(--on-night); font: 600 1rem/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.burger { display: grid; gap: 5px; width: 22px; }
+.burger i { display: block; height: 2px; background: currentColor; border-radius: 2px; }
+.menu-btn:hover { color: #ffb37a; }
+.menu-veil { position: fixed; inset: 0; z-index: 60; background: rgba(18,10,25,.55); }
+.menu-panel { position: fixed; z-index: 61; top: 8px; right: 8px; bottom: 8px; width: min(420px, calc(100vw - 48px)); box-sizing: border-box; display: flex; flex-direction: column; padding: 64px 28px 28px; background: #1c0d27; color: var(--on-night); border: 1px solid rgba(255,195,90,.14); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.45); overflow-y: auto; animation: menuIn .25s ease-out; }
+.menu-panel[hidden], .menu-veil[hidden] { display: none; }
+.menu-panel:focus { outline: none; }
+@keyframes menuIn { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.menu-close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; background: none; border: 0; color: var(--on-night); font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.menu-close:hover, .menu-list a:hover { color: #ffb37a; }
+.menu-list { display: grid; gap: 6px; }
+.menu-list a { padding: 8px 0; color: var(--on-night); text-decoration: none; font: 600 1rem/1.3 var(--font-text); letter-spacing: .06em; text-transform: uppercase; }
+.menu-foot { margin-top: auto; padding-top: 32px; }
+.menu-cta { display: flex; justify-content: center; width: 100%; box-sizing: border-box; }
+body.menu-open { overflow: hidden; }
+.head-cta, .menu-cta, .teams-cta { background: linear-gradient(135deg, #ff8a26, #f06a14 55%, #e2550c); color: #fff; box-shadow: 0 8px 24px rgba(240,106,20,.35); }
+@media (max-width: 1560px) { .nav, .head-cta { display: none; } .menu-btn { display: inline-flex; } }
+
+/* Ночь: первый экран */
+.night { background: radial-gradient(120% 90% at 80% 0%, var(--night-2) 0%, var(--night) 60%); color: var(--on-night); position: relative; overflow: hidden; }
+.night::before { content: ""; position: absolute; inset: 0; background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 62%, #fff 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 46% 12%, #ffe9b0 50%, transparent 51%), radial-gradient(1px 1px at 63% 44%, #fff 50%, transparent 51%),
+  radial-gradient(2px 2px at 84% 70%, #ffe9b0 50%, transparent 51%), radial-gradient(1px 1px at 92% 22%, #fff 50%, transparent 51%),
+  radial-gradient(1px 1px at 7% 84%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 38% 88%, #fff 50%, transparent 51%);
+  opacity: .8; pointer-events: none; }
+.hero { overflow-x: clip; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1fr; justify-items: center; gap: 24px; padding-block: 40px 56px; }
+.hero-txt { min-width: 0; display: grid; gap: 20px; justify-items: center; text-align: center; }
+.hero .eyebrow { color: #fff; font-size: clamp(1.05rem, .95rem + .5vw, 1.3rem); letter-spacing: 0; text-transform: none; font-weight: 700; text-wrap: balance; margin: 0; }
+
+.hero h1 { margin: 0; }
+.hero h1 img { width: min(560px, 100%); display: block; margin-inline: auto; }
+.hero-sub { font-size: 1.15rem; color: #fff; max-width: none; margin-inline: auto; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.bonus-lead { font-family: "Caveat", cursive; font-size: 1.6rem; line-height: 1.15; color: var(--gold); margin: .2em 0 .4em; }
+.gift { font-weight: 700; font-size: 1.08rem; margin-top: 1.4em; }
+.chip { border: 1px solid rgba(255,195,90,.5); color: var(--gold); border-radius: 999px; padding: .35em .9em; font-size: .9rem; font-weight: 600; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.hero-art { position: relative; min-width: 0; aspect-ratio: 1 / 1.05; width: min(520px, 100%); margin-inline: auto; }
+.hero-art .sun { position: absolute; width: 92%; right: 4%; top: 0; animation: spin 60s linear infinite; }
+.sparkles { position: absolute; inset: -4%; pointer-events: none; z-index: 2; }
+.sparkles i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); transform: translate(-50%,-50%); animation: twinkle var(--d) ease-in-out var(--dl) infinite; }
+.sparkles i.st { border-radius: 0; box-shadow: none; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 4px var(--c)); }
+.sparkles { animation: spin 240s linear infinite reverse; }
+@keyframes twinkle { 0%,100% { opacity: .15; transform: translate(-50%,-50%) scale(.6); } 50% { opacity: 1; transform: translate(-50%,-50%) scale(1.15); } }
+.hero-art .girl { position: absolute; width: 62%; left: 18%; bottom: 0; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr; padding-block: 32px 40px; } .hero-art { max-width: 420px; margin-inline: auto; width: 100%; } }
+
+.journey { position: relative; padding-block: 24px 72px; }
+.journey .wrap { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; }
+.journey figure { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.journey h2 { color: var(--gold); }
+.journey .txt { display: grid; gap: 14px; color: var(--on-night-muted); min-width: 0; }
+.journey .txt b { color: var(--on-night); }
+@media (max-width: 820px) { .journey .wrap { grid-template-columns: 1fr; } }
+
+/* Планеты */
+.planets { padding-block: 24px 80px; position: relative; }
+.planets .head { text-align: center; display: grid; gap: 10px; justify-items: center; margin-bottom: 40px; }
+.planets h2 { color: var(--gold); }
+.planets .head p { color: var(--on-night-muted); max-width: 52ch; }
+.p-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 900px; margin-inline: auto; }
+.p-item { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 24px; padding: 14px 22px; border-radius: var(--radius); background: rgba(255,255,255,.05); border: 1px solid rgba(255,195,90,.18); }
+.p-item:nth-child(even) { grid-template-columns: 1fr 150px; }
+.p-item:nth-child(even) .p-pic { order: 2; }
+.p-pic { height: 140px; display: grid; place-items: center; }
+.p-pic img { max-height: 140px; width: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,.4)); }
+.p-txt { display: grid; gap: 6px; min-width: 0; }
+.p-num { font-family: var(--font-display); color: var(--orange); font-size: .85rem; }
+.p-txt h3 { color: var(--on-night); }
+.p-txt p { color: var(--on-night-muted); }
+.p-secret .p-pic { font-size: 4.2rem; color: var(--gold); font-family: var(--font-display); }
+@media (max-width: 600px) { .p-item, .p-item:nth-child(even) { grid-template-columns: 1fr; text-align: center; justify-items: center; } .p-item:nth-child(even) .p-pic { order: 0; } }
+
+/* Светлые слои */
+.sec { padding-block: 80px; }
+.sec-alt { background: var(--cream-2); }
+.sec-head { display: grid; gap: 12px; margin-bottom: 36px; max-width: 60ch; }
+.sec-head .eyebrow { color: var(--orange-ink); }
+.plum { color: var(--plum); }
+.lead { color: var(--ink-muted); font-size: 1.08rem; }
+
+/* Ближайшая игра */
+.next { background: var(--plum); color: var(--cream); border-radius: 32px; padding: clamp(24px, 4vw, 48px); display: grid; gap: 28px; position: relative; overflow: hidden; }
+.next .eyebrow { color: var(--gold); }
+.next h2 { color: var(--cream); }
+.next-date { font-family: var(--font-display); font-size: clamp(1.2rem, .9rem + 1.4vw, 1.7rem); color: var(--gold); }
+.formats { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.fmt { background: var(--cream); color: var(--ink); border-radius: 26px 26px 26px 6px; padding: 24px; display: grid; gap: 10px; align-content: start; }
+.fmt h3 { color: var(--plum); }
+.fmt dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+.fmt dt { color: var(--ink-muted); }
+.fmt dd { margin: 0; font-weight: 700; }
+.bonus { display: grid; grid-template-columns: 90px 1fr; gap: 20px; align-items: center; background: rgba(255,255,255,.08); border: 1px dashed var(--gold); border-radius: 24px; padding: 20px; }
+.bonus img { width: 90px; }
+.bonus h3 { color: var(--gold); margin-bottom: 6px; }
+@media (max-width: 520px) { .bonus { grid-template-columns: 1fr; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+.ticks li::before { content: "✦"; color: var(--gold); }
+.next h3.sub { color: var(--cream); margin-bottom: 14px; }
+.next .price { color: var(--on-night-muted); }
+.next-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* Как это было */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.gallery figure { margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4; background: var(--cream-2); }
+.gallery figure.wide { grid-column: span 2; aspect-ratio: auto; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+.caption { margin-top: 14px; color: var(--ink-muted); font-size: .95rem; }
+
+/* Отзывы */
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; max-width: 1000px; margin-inline: auto; align-items: stretch; }
+.quote { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; background: #fff; border-radius: 22px; padding: 56px 24px 24px; position: relative; box-shadow: 0 10px 30px rgba(110,31,63,.08); border: 1px solid rgba(110,31,63,.08); }
+.quote::before { content: "“"; position: absolute; top: 4px; left: 20px; font: 700 5rem/1 var(--font-display); color: var(--orange); }
+.quote blockquote { margin: 0; line-height: 1.55; }
+.quote blockquote p { margin: 0 0 .8em; }
+.quote blockquote p:last-child { margin: 0; }
+.quote b { color: var(--plum); }
+.quote figcaption { font-weight: 700; font-size: .9rem; color: var(--plum); }
+.teams { background: radial-gradient(120% 90% at 85% 0%, var(--night-2) 0%, var(--night) 65%); color: var(--on-night); }
+.teams .sec-head { max-width: 52rem; }
+.teams .sec-head h2 { color: var(--on-night); font-size: clamp(1.5rem, 3.2vw, 2.3rem); }
+.teams .sec-head .eyebrow { color: var(--gold); }
+.teams .lead { color: var(--on-night-muted); }
+.teams-grid { display: grid; gap: 28px; }
+.teams-video { display: grid; gap: 18px; align-content: start; justify-items: center; }
+.teams-media { display: grid; gap: 16px; justify-content: center; grid-template-columns: minmax(0, 360px); }
+.teams-media video { width: 100%; max-width: 360px; aspect-ratio: 9 / 16; height: auto; border-radius: 22px; background: #000; border: 2px solid rgba(255,195,90,.4); }
+.teams-cta { width: 100%; max-width: 360px; justify-content: center; }
+.teams-quotes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: stretch; }
+.teams .quote { color: var(--ink); }
+.quote figcaption b { display: block; }
+.quote .who { display: flex; align-items: center; gap: 12px; }
+.quote .who img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--orange); flex: none; }
+.quote figcaption span { display: block; font-weight: 600; color: var(--ink-muted); font-size: .85rem; margin-top: 2px; }
+.teams-grid { gap: 40px; }
+@media (min-width: 1100px) { .teams-quotes { grid-template-columns: repeat(3, 1fr); } }
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); justify-content: center; gap: 24px; }
+.vrev { margin: 0; display: grid; gap: 12px; }
+.vrev video { width: 100%; aspect-ratio: 9 / 16; height: auto; border-radius: 22px; background: #000; box-shadow: 0 10px 30px rgba(110,31,63,.15); }
+.vrev figcaption { text-align: center; color: var(--plum); }
+.vrev figcaption b { display: block; }
+.vrev figcaption span { display: block; color: var(--ink-muted); font-size: .9rem; font-weight: 600; }
+.rev { aspect-ratio: 9 / 14; border-radius: 22px; background: linear-gradient(160deg, var(--night-2), var(--night)); color: var(--on-night-muted); display: grid; place-items: center; text-align: center; padding: 20px; border: 2px dashed rgba(255,195,90,.4); }
+.rev span { font-size: 2.4rem; color: var(--gold); display: block; }
+
+/* Ведущая */
+.host { display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: start; }
+.host figure { margin: 0; border-radius: 200px 200px 24px 24px; overflow: hidden; border: 6px solid var(--card); box-shadow: 0 16px 40px rgba(58,20,38,.15); }
+.host .txt { display: grid; gap: 14px; min-width: 0; }
+.host-name { font-family: var(--font-display); font-size: 1.4rem; }
+.host-role { color: var(--orange-ink); font-weight: 700; }
+@media (max-width: 760px) { .host { grid-template-columns: 1fr; } .host figure { max-width: 320px; } }
+
+/* Авторы */
+.authors { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.author { background: var(--card); border-radius: 26px 26px 26px 6px; padding: 24px; display: grid; gap: 8px; }
+.author h3 { color: var(--plum); }
+.author p { color: var(--ink-muted); }
+@media (max-width: 680px) { .authors { grid-template-columns: 1fr; } }
+
+/* Вопросы */
+.faq { display: grid; gap: 12px; max-width: 820px; }
+.faq details { background: var(--card); border-radius: 18px; padding: 18px 22px; }
+.faq summary { font-weight: 700; cursor: pointer; }
+.faq details p { margin-top: 10px; color: var(--ink-muted); }
+
+/* Финал */
+.final { text-align: center; padding-block: 72px; }
+.final .wrap { position: relative; display: grid; gap: 18px; justify-items: center; }
+.final h2 { color: var(--gold); }
+.final p { color: var(--on-night-muted); max-width: 46ch; }
+.final img.title2 { width: min(380px, 80%); }
+.foot { background: var(--night); color: var(--on-night-muted); padding-block: 24px; font-size: .9rem; border-top: 1px solid rgba(255,195,90,.15); }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+.foot a { color: var(--gold); }
+.note { background: #fff0c2; color: #5a4300; font-size: .85rem; padding: 6px 10px; border-radius: 8px; display: inline-block; }
+
+/* 15.12: единый стиль с olgaay.ru — заголовки, контакты, футер */
+h1, h2, h3 { font-weight: 600; letter-spacing: .005em; }
+h2 { font-size: clamp(1.9rem, 1.1rem + 2.6vw, 2.76rem); line-height: 1.12; }
+.sec h2 { color: #2a1238; }
+.sec h2 .plum, .sec .plum { color: #a3285e; }
+.teams .sec-head h2 { font-size: clamp(1.5rem, 3.2vw, 2.3rem); }
+.final { padding-bottom: calc(56px + 64px) !important; }
+.kont { position: relative; margin-top: -56px; color: #fff7ef; background: linear-gradient(115deg, #3b1a5a 0%, #6e1f3f 40%, #c2475c 75%, #f47721 100%); border-radius: 56px 56px 0 0; padding: clamp(64px, 8vw, 119px) 0 clamp(56px, 7vw, 95px); }
+.kont h2 { color: #fff7ef; margin-bottom: 20px; }
+.kont p { font-size: clamp(1.05rem, .9rem + .6vw, 1.38rem); line-height: 1.6; max-width: 34em; margin: 0; }
+.kont-btns { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 28px; }
+.kont .k-tg { background: linear-gradient(135deg, #ff8a26 0%, #f06a14 45%, #e2550c 100%); color: #fff; padding: 0 1.2em; min-height: 52px; }
+.kont .k-ig { background: #e6f36a; color: #2a1238; padding: 0 1.2em; min-height: 52px; }
+.kont .ig-note { margin-top: 24px; font-size: .8rem; line-height: 1.35; color: rgba(255,247,239,.7); max-width: 34em; }
+.foot { background: #2a1238; color: rgba(255,247,239,.82); border-top: 0; }
+.foot .wrap { padding-block: 24px 32px; display: flex; justify-content: space-between; }
+@media (max-width: 859px) { .kont, .kont-btns { text-align: center; justify-content: center; } .kont p, .kont .ig-note { margin-inline: auto; } .foot .wrap { justify-content: center; text-align: center; } }
+.menu-home { margin-top: 8px; color: var(--gold) !important; }
+
+.journey .wrap { grid-template-columns: 1fr; }
+.journey .txt { max-width: 760px; margin-inline: auto; }
+.slider { position: relative; width: 100%; max-width: 860px; margin-inline: auto; }
+.sl-track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 22px; scrollbar-width: none; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.sl-track::-webkit-scrollbar { display: none; }
+.sl-track li { flex: 0 0 100%; scroll-snap-align: center; aspect-ratio: 4 / 3; }
+.sl-track img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sl-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(23,11,46,.55); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.sl-arrow.prev { left: 10px; } .sl-arrow.next { right: 10px; }
+.sl-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.sl-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,247,239,.35); transition: background .2s, transform .2s; }
+.sl-dots i.on { background: var(--gold); transform: scale(1.25); }
+
+.gift { background: radial-gradient(120% 80% at 70% 0%, #2a1250 0%, #170b2e 70%); color: var(--on-night); padding-block: clamp(56px, 8vw, 96px); }
+.gift .wrap { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.gift-video video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 26px; display: block; box-shadow: 0 24px 60px rgba(0,0,0,.5); background: #000; }
+.gift h2 { color: #fff7ef; margin-bottom: 18px; }
+.gift .gold { color: var(--gold); }
+.gift-txt p { font-size: 18px; line-height: 1.6; color: var(--on-night-muted, rgba(255,247,239,.85)); margin: 0 0 12px; max-width: 36em; }
+.gift-cert { width: 100%; max-width: 520px; height: auto; border-radius: 14px; margin: 14px 0 24px; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: block; }
+@media (max-width: 820px) { .gift .wrap { grid-template-columns: 1fr; text-align: center; } .gift-video { max-width: 300px; margin-inline: auto; } .gift-txt p, .gift-cert { margin-inline: auto; } }
+
+/* 19.12: блок ведущей как на «Спирали» */
+.ved2 { background: #f6e5e1; }
+.ved2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.ved2-img { margin: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(110,31,63,.6); }
+.ved2-img img { display: block; width: 100%; height: auto; }
+.ved2-body h2 { text-align: left; margin-bottom: 28px; }
+.ved2-name { font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(1.4rem, 1rem + 1.2vw, 1.9rem); color: #a3285e; margin: 0 0 18px; }
+.ved2-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ved2-list li { position: relative; padding-left: 18px; font-size: 1.1rem; line-height: 1.45; color: #3a1426; text-wrap: pretty; }
+.ved2-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: #f47721; }
+.soc-icons { display: flex; gap: 14px; margin: 24px 0 28px; }
+.soc-icons a { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #f47721; color: #2a1238; box-shadow: 0 10px 22px -12px rgba(244,119,33,.8); transition: transform .15s, background .15s; }
+.soc-icons a:hover { background: #ffb37a; transform: translateY(-2px); }
+.soc-icons svg { width: 26px; height: 26px; }
+@media (max-width: 859px) {
+  .ved2-grid { grid-template-columns: 1fr; gap: 0; }
+  .ved2-body { display: contents; }
+  .ved2-body h2 { order: 1; text-align: center; margin-bottom: 24px; }
+  .ved2-img { order: 2; margin-bottom: 24px; }
+  .ved2-name { order: 3; text-align: center; }
+  .ved2-list { order: 4; }
+  .soc-icons { order: 5; justify-content: center; }
+  .ved2-body > div:last-child { order: 6; }
+  .ved2-body > div:last-child .button { width: 100%; justify-content: center; box-sizing: border-box; }
+}
+
+/* 20.12: афиша — маленький блок, крупное число */
+.afisha { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; max-width: 900px; margin-inline: auto; background: var(--plum); color: var(--cream); border-radius: 32px; padding: clamp(24px, 4vw, 44px); }
+.af-date { display: grid; justify-items: center; text-align: center; background: var(--cream); color: var(--plum); border-radius: 26px; padding: 18px 26px 20px; min-width: 170px; }
+.af-day { font: 700 clamp(4.2rem, 3rem + 5vw, 6rem)/1 var(--font-display); color: var(--orange); }
+.af-month { font: 600 1.25rem/1.2 var(--font-display); margin-top: 4px; }
+.af-time { font-weight: 700; color: var(--ink-muted); margin-top: 6px; }
+.af-body { display: grid; gap: 12px; justify-items: start; min-width: 0; }
+.af-body .eyebrow { color: var(--gold); }
+.af-body h2 { color: var(--cream); font-size: clamp(1.4rem, 1rem + 1.6vw, 2rem); }
+.af-lead { font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+.af-formats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.af-formats li { border: 1px solid rgba(255,195,90,.5); border-radius: 999px; padding: .4em 1em; }
+.af-formats b { color: var(--gold); margin-right: .3em; }
+.af-note { color: var(--on-night-muted); }
+@media (max-width: 640px) { .afisha { grid-template-columns: 1fr; text-align: center; } .af-body { justify-items: center; } .af-formats { justify-content: center; } .af-date { justify-self: center; } }
+
+/* 20.12: «Что вы получите» — отдельный блок после планет */
+.gain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.gain li { position: relative; background: var(--card); border-radius: 22px; padding: 22px 22px 22px 56px; font-size: 1.1rem; line-height: 1.45; color: var(--ink); box-shadow: 0 10px 30px rgba(110,31,63,.08); text-wrap: pretty; }
+.gain li::before { content: ""; position: absolute; left: 24px; top: 30px; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px rgba(244,119,33,.15); }
+#poluchite { padding-bottom: 24px; }
+/* ===== C: ночное небо ===== */
+.gC{background:radial-gradient(ellipse at 80% 10%,#3b1a6a 0,var(--night) 60%);color:var(--on-night);border-radius:36px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:center;position:relative;overflow:hidden}
+.gC::before{content:"";position:absolute;inset:0;background:url(img/stars2.webp) center/cover;opacity:.15;pointer-events:none}
+.gC h2{color:var(--on-night);position:relative} .gC h2 .g{color:var(--gold)}
+.gC ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px;position:relative;counter-reset:c}
+.gC li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;font-size:1.02rem}
+.gC li::before{counter-increment:c;content:counter(c);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:700 1rem/1 var(--font-display);color:var(--gold)}
+.gC li b{color:var(--gold);font-weight:700}
+.gC .pic{position:relative;text-align:center} .gC .pic img{width:100%;max-width:280px}
+@media(max-width:760px){.gC{grid-template-columns:1fr}.gC .pic{order:-1}.gC .pic img{max-width:180px}}
+
+/* 21.12: звездопад в первом блоке — золотые сияющие звёзды падают сверху */
+.hero { position: relative; }
+.hero > .wrap { position: relative; z-index: 1; }
+.starfall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.starfall i { position: absolute; top: -40px; left: var(--x); width: var(--s); height: var(--s); background: radial-gradient(circle, #fff6d6 0%, #ffd77a 45%, #ffb733 100%); filter: drop-shadow(0 0 6px rgba(255,205,100,.95)) drop-shadow(0 0 14px rgba(255,180,60,.6)); animation: starfall var(--d) linear var(--dl) infinite, starglow 1.6s ease-in-out var(--dl) infinite alternate; }
+.starfall i.st { clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.starfall i.dot { border-radius: 50%; width: calc(var(--s) * .45); height: calc(var(--s) * .45); }
+.starfall i::after { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: calc(var(--s) * 4); transform: translateX(-50%); background: linear-gradient(to top, rgba(255,215,122,.7), transparent); }
+@keyframes starfall { from { transform: translate(0, 0); } to { transform: translate(var(--dx), 115vh); } }
+@keyframes starglow { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .starfall { display: none; } }
+
+/* 21.12 v46 «ПОЛОТНО + СВЕТЛЫЕ КАРТОЧКИ» (референс — сайт Мари «Дом денег»): тёмное звёздное полотно, каждый блок — светлая карточка одного стиля. Откат: ../index_dark_mixed.html (тёмная смешанная), ../index_before_dark.html (светлый сайт) */
+body { background: #1b0c30; }
+main { background: linear-gradient(180deg, #170b2e 0%, #24113f 35%, #1b0c30 70%, #24113f 100%); }
+.night, .teams, .gift, .sec, .sec-alt, .ved2, .final { background: transparent; }
+.journey, .planets, .sec, .gift { padding-block: 12px; }
+.journey { padding-top: 8px; } .final { padding-top: 64px; }
+/* единая карточка */
+#kak-bylo > .wrap, #otzyvy > .wrap, .teams > .wrap, .ved2 > .wrap, #voprosy > .wrap {
+  width: min(calc(100% - 2 * var(--side)), 1080px); margin-inline: auto; box-sizing: border-box;
+  background: var(--cream); color: var(--ink); border-radius: 32px; padding: clamp(24px, 5vw, 56px);
+  box-shadow: 0 30px 70px -30px rgba(0,0,0,.65); }
+/* типографика внутри карточек */
+.sec h2, .teams .sec-head h2 { color: #2a1238; }
+.sec h2 .plum, .sec .plum { color: #a3285e; }
+.sec-head .eyebrow, .teams .sec-head .eyebrow { color: var(--orange-ink) !important; }
+.lead, .caption { color: var(--ink-muted); }
+/* афиша */
+.afisha { background: var(--cream); color: var(--ink); box-shadow: 0 30px 70px -30px rgba(0,0,0,.65); width: min(calc(100% - 2 * var(--side)), 1080px); max-width: none; box-sizing: border-box; }
+#blizhayshaya > .wrap { padding-inline: 0; max-width: none; }
+.af-date { background: #2a1238; color: var(--cream); }
+.af-time { color: var(--on-night-muted); }
+.af-body .eyebrow { color: var(--orange-ink); }
+.af-body h2 { color: #2a1238; }
+.af-lead { color: #a3285e; }
+.af-formats li { border-color: rgba(110,31,63,.35); color: var(--ink); }
+.af-formats b { color: #a3285e; }
+.gift-video video, .gift-cert { box-shadow: 0 16px 40px -18px rgba(58,20,38,.55); }
+/* отзывы и командам */
+.quote { border: 1px solid var(--rule); box-shadow: none; }
+.teams { color: var(--ink); }
+.teams .lead { color: var(--ink-muted); }
+.teams-media video { border-color: var(--rule); }
+.vrev figcaption, .vrev figcaption b { color: var(--plum); }
+.vrev figcaption span { color: var(--ink-muted); }
+/* ведущая */
+.ved2-grid { background: none; padding: 0; }
+.ved2 h2 { color: #2a1238; } .ved2 h2 .plum { color: #a3285e; }
+/* вопросы */
+.faq details { background: #fff; border: 1px solid var(--rule); color: var(--ink); }
+.faq details p { color: var(--ink-muted); }
+@media (max-width: 600px) { #kak-bylo > .wrap, #otzyvy > .wrap, .teams > .wrap, .ved2 > .wrap, #voprosy > .wrap { border-radius: 26px; padding: 22px 18px; } .afisha { border-radius: 26px; } }
+
+/* до афиши — как было (тёмная часть), «Что вы получите» — тёмная карточка */
+.journey, .planets { padding-block: 24px 72px; }
+#poluchite { padding-block: 0 12px; }
+.gC { border: 1.5px solid rgba(255,195,90,.6); box-shadow: 0 30px 70px -30px rgba(0,0,0,.65), inset 0 0 0 4px rgba(255,195,90,.08); }
+/* 21.12: золотые рамки у карточек (её «золото тут было бы хорошо») */
+#kak-bylo > .wrap, #otzyvy > .wrap, .teams > .wrap, .ved2 > .wrap, #voprosy > .wrap, .afisha {
+  border: 2px solid #f2c14e; box-shadow: 0 30px 70px -30px rgba(0,0,0,.65), 0 0 0 6px rgba(255,195,90,.12); }
+.p-item { border-color: rgba(255,195,90,.35); }
+.sec .gC h2, .gC h2 { color: var(--on-night); } .gC h2 .g { color: var(--gold); }
+
+/* подарок — тёмная карточка с золотой рамкой (её правка 21.12) */
+.gift > .wrap { width: min(calc(100% - 2 * var(--side)), 1080px); margin-inline: auto; box-sizing: border-box; border-radius: 32px; padding: clamp(24px, 5vw, 56px);
+  background: radial-gradient(120% 90% at 80% 0%, #3b1a6a 0%, #170b2e 70%); color: var(--on-night);
+  border: 1.5px solid rgba(255,195,90,.6); box-shadow: 0 30px 70px -30px rgba(0,0,0,.65), inset 0 0 0 4px rgba(255,195,90,.08); }
+.gift h2 { color: #fff7ef; } .gift .gold { color: var(--gold); }
+.gift-txt p { color: var(--on-night-muted); }
+@media (max-width: 600px) { .gift > .wrap { border-radius: 26px; padding: 22px 18px; } }
+/* 21.12: светло-фиолетовый текст плохо читается — по всему сайту белый (её правка) */
+:root { --on-night-muted: #ffffff; }
+.foot { color: #fff; }
+.af-cur { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #efe4ea; }
+.af-cur-btn { border: 0; background: transparent; color: #2a1238; font-family: inherit; font-weight: 700; font-size: .95rem; line-height: 1; padding: .6em 1.1em; border-radius: 999px; cursor: pointer; }
+.af-cur-btn.is-on { background: #2a1238; color: #fff; }
+.af-cur-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.af-price .af-old, .af-price .af-new { white-space: nowrap; }
+/* 23.12 афиша: два окошка (её правка) */
+.afisha.afisha2 { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: clamp(18px, 3vw, 30px); }
+.af-head { display: grid; gap: 10px; justify-items: center; max-width: 720px; }
+.af-events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 36px); width: 100%; max-width: 760px; }
+.af-ev .af-date { min-width: 230px; }
+.af-ev { display: grid; gap: 8px; justify-items: center; align-content: start; }
+.af-info { font-weight: 700; color: #a3285e; margin: 4px 0 0; }
+.af-price { margin: 0; display: flex; gap: .5em; align-items: baseline; flex-wrap: wrap; justify-content: center; }
+.af-old { color: var(--ink-muted); font-size: 1.05rem; }
+.af-new { font: 700 clamp(1.5rem, 1.1rem + 1.4vw, 2rem)/1.1 var(--font-display); color: var(--orange); }
+.af-until { margin: 0; font-size: .95rem; color: var(--ink-muted); }
+.af-head .eyebrow { color: var(--orange-ink); margin: 0; }
+.af-head h2 { color: #2a1238; font-size: clamp(1.25rem, .9rem + 1.6vw, 2rem); line-height: 1.2; margin: 0; overflow-wrap: anywhere; hyphens: none; }
+.af-head .af-lead { margin: 0; }
+.afisha.afisha2 > * { min-width: 0; max-width: 100%; }
+@media (max-width: 640px) { .af-events { grid-template-columns: 1fr; } }
+/* 23.12 её правка: заголовки посередине */
+main .eyebrow:not(.hero .eyebrow), main section h2, .ved2-body h2 { text-align: center; }
+.authors-line { margin-top: 1.6em; }
+/* 23.12 ЕЁ ПРАВИЛО: у заголовка ВСЕГДА воздух сверху и снизу перед текстом */
+main section h2 { margin-top: clamp(8px, 1.5vw, 16px); margin-bottom: clamp(20px, 3vw, 32px); }
+main section .eyebrow + h2 { margin-top: 0; }
+#igra.journey { padding-bottom: 16px; } /* 23.12: слишком большой разрыв перед «8 планет» */
+.af-head h2 { margin-bottom: 4px; }
+.sec-head { margin-bottom: 8px; } .sec-head h2 { margin-bottom: 32px; }
+.ved2-body h2, main section .gC h2 { margin-bottom: 32px !important; } .gC ol { margin-top: 0; }
+.fin-dates { margin-bottom: clamp(28px, 4vw, 40px) !important; }
+.nw-wide { white-space: nowrap; } @media (max-width: 440px) { .nw-wide { white-space: normal; } }
+.gift h2, .kont h2 { margin-bottom: clamp(20px, 3vw, 32px); }
+/* 23.12 блок «Отличие подхода» v2: ОДНА светлая карточка, единый стиль и размер текста, две части через разделитель (её правка) */
+#poluchite > .wrap { background: var(--cream); color: var(--ink); border: 2px solid #f2c14e; border-radius: 32px; padding: clamp(24px, 4.5vw, 56px); box-shadow: 0 30px 70px -30px rgba(0,0,0,.65); width: min(calc(100% - 2 * var(--side)), 1080px); box-sizing: border-box; text-align: center; }
+.otl h2 { color: #2a1238 !important; margin-bottom: 16px !important; }
+.otl-q { font-weight: 700; color: #a3285e; max-width: 36em; margin: 0 auto clamp(28px, 4vw, 40px); }
+.otl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; text-align: left; }
+.otl-a, .otl-b { display: grid; gap: 18px; align-content: start; }
+.otl-a { padding-right: clamp(20px, 3.5vw, 44px); border-right: 1.5px solid rgba(163,40,94,.2); }
+.otl-b { padding-left: clamp(20px, 3.5vw, 44px); }
+.otl-a p, .otl-b p { margin: 0; }
+.otl-row { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; }
+.otl-ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; margin-top: -2px; }
+.otl-no .otl-ic { border: 1.5px solid rgba(58,20,38,.3); color: rgba(58,20,38,.55); }
+.otl-no p { color: var(--ink-muted); }
+.otl-yes .otl-ic { background: #f47721; color: #fff; }
+.otl-yes b, .otl-b b { color: #2a1238; }
+.otl-hl, .otl-b-lead, .otl-quote, .otl-end { font-weight: 700; color: #2a1238; }
+.otl-quote { color: #a3285e; }
+.otl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.otl-list li { position: relative; padding-left: 24px; }
+.otl-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 2px; background: #f47721; border-radius: 2px; }
+@media (max-width: 760px) { .otl-grid { grid-template-columns: 1fr; } .otl-a { padding: 0 0 24px; border-right: 0; border-bottom: 1.5px solid rgba(163,40,94,.2); } .otl-b { padding: 24px 0 0; } }
+/* 23.12 v3 «Отличие подхода»: БЕЗ выделений и значков (её правка), ровный текст, воздух */
+.otl h2 { margin-bottom: clamp(24px, 3vw, 32px) !important; }
+.otl-q { font-weight: 400 !important; color: var(--ink) !important; margin-bottom: clamp(32px, 4vw, 44px) !important; }
+.otl-a, .otl-b { gap: 20px !important; }
+.otl-row { display: block !important; }
+.otl-no p, .otl-hl, .otl-b-lead, .otl-end { font-weight: 400 !important; color: var(--ink) !important; }
+.otl-hl { background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+.otl-quote { font-weight: 700 !important; color: #a3285e !important; }
+@media (max-width: 760px) { .otl-a { padding-bottom: 32px !important; } .otl-b { padding-top: 32px !important; } }
+.pl-cta { text-align: center; margin-top: clamp(32px, 4vw, 48px); }
+.af-head h2 { font-size: clamp(1.9rem, 1.1rem + 2.6vw, 2.76rem) !important; margin-bottom: 0 !important; }
+.af-bonus { display: flex; align-items: center; justify-content: center; gap: 16px; text-align: left; width: 100%; max-width: 520px; box-sizing: border-box; margin: 0; padding: 18px 22px; border-radius: 20px; background: linear-gradient(135deg, #7a1638, #a3285e); color: #fff; }
+.af-gift { font-size: 2.6rem; line-height: 1; flex: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
+.af-bonus-k { display: block; font-size: .85rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #ffc35a; }
+.af-bonus-v { display: block; font: 700 clamp(1.15rem, 1rem + .6vw, 1.4rem)/1.2 var(--font-display); color: #fff; }
+/* 23.12 ритм афиши: воздух везде */
+.afisha.afisha2 { gap: 32px !important; padding-top: clamp(36px, 5vw, 52px) !important; padding-bottom: clamp(36px, 5vw, 52px) !important; }
+.af-events { row-gap: 44px !important; }
+.af-ev { gap: 12px !important; }
+.af-ev .af-date { margin-bottom: 6px; }
+/* 23.12 v4 «Отличие подхода»: фиолетовый фон (её выбор), без картинок, звёздочки-желания, цитата отдельной плашкой */
+#poluchite.otl4 > .wrap { background: radial-gradient(ellipse at 80% 0%, #3b1a6a 0, var(--night) 65%) !important; color: var(--on-night) !important; border: 1.5px solid rgba(255,195,90,.6) !important; border-radius: 32px; padding: clamp(32px, 5vw, 60px) clamp(22px, 5vw, 60px) !important; box-shadow: 0 30px 70px -30px rgba(0,0,0,.65); width: min(calc(100% - 2*var(--side)), 1080px); box-sizing: border-box; text-align: center; }
+.otl4 p { margin: 0; }
+.otl4 h2 { color: var(--gold) !important; margin: 0 0 24px !important; }
+.o4-q { max-width: 34em; margin: 0 auto 36px !important; color: var(--on-night); }
+.o4-two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; text-align: left; max-width: 900px; margin: 0 auto; }
+.o4-two p { padding-left: 20px; border-left: 3px solid; }
+.o4-no { border-color: rgba(255,243,224,.3) !important; color: rgba(255,243,224,.7); }
+.o4-yes { border-color: var(--gold) !important; color: var(--on-night); }
+.o4-hl { max-width: 34em; margin: 36px auto 0 !important; color: var(--on-night); }
+.o4-lead { max-width: 34em; margin: 44px auto 24px !important; color: var(--on-night); }
+.o4-path { list-style: none; margin: 0 auto; padding: 0; max-width: 24em; text-align: left; position: relative; }
+.o4-path::before { content: ""; position: absolute; left: 25px; top: 26px; bottom: 26px; border-left: 2px dashed rgba(255,195,90,.55); }
+.o4-path li { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; padding: 7px 0; position: relative; }
+.o4-dot { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: #241046; border: 1.5px solid rgba(255,195,90,.6); }
+.o4-quote { margin: 40px auto 0 !important; max-width: 30em; background: rgba(255,195,90,.1); border: 1.5px solid var(--gold); color: var(--gold); border-radius: 24px; padding: 22px 28px; font: 600 clamp(1.15rem, 1rem + .8vw, 1.5rem)/1.3 var(--font-display); }
+.o4-mix { max-width: 36em; margin: 32px auto 0 !important; color: var(--on-night); }
+.o4-end { max-width: 36em; margin: 16px auto 0 !important; color: var(--on-night); }
+@media (max-width: 760px) { .o4-two { grid-template-columns: 1fr; gap: 20px; } }
+/* 23.12 v5: весь текст блока по левому краю (её правка), звёзды маленькие жёлтые, финал жирно */
+#poluchite.otl4 > .wrap { text-align: left !important; }
+.otl4 h2 { text-align: center; }
+.o4-q, .o4-hl, .o4-lead, .o4-mix, .o4-end, .o4-quote, .o4-path, .o4-two { max-width: 760px !important; margin-left: auto !important; margin-right: auto !important; }
+.o4-two { grid-template-columns: 1fr !important; gap: 18px !important; }
+.o4-path::before { display: none; }
+.o4-path li { grid-template-columns: 18px 1fr !important; gap: 12px !important; padding: 5px 0 !important; align-items: baseline !important; }
+.o4-dot { width: 18px !important; height: 18px !important; background: none !important; border: 0 !important; border-radius: 0 !important; transform: translateY(2px); }
+.o4-lead { margin-top: 36px !important; margin-bottom: 14px !important; }
+.o4-end b { color: var(--on-night); }
+.otl4 .o4-end { margin-top: 32px !important; }
+/* 23.12 v6: без полосок, оба абзаца одним цветом; цитата по центру рамки */
+.o4-two p { padding-left: 0 !important; border-left: 0 !important; color: var(--on-night) !important; }
+.o4-quote { text-align: center; }
+.gift-terms { font-size: .78rem !important; font-weight: 400 !important; line-height: 1.5; color: rgba(255,247,239,.7) !important; margin: 18px 0 0 !important; max-width: 36em; }
+.gift-terms b { color: rgba(255,247,239,.85); font-weight: 600; }
+/* 23.12: текст подарка обычный, не жирный; условия — ровные строки */
+.gift-txt p:not(.gift-terms) { font-weight: 400 !important; }
+.gift-terms { font-size: .82rem !important; text-wrap: balance; }
+.gift-terms { margin: 18px auto 28px !important; }
+.gift-txt p:not(.gift-terms) { text-wrap: balance; }
+/* 23.12: подарок — текст белый, условия под кнопкой */
+.gift-txt p:not(.gift-terms) { color: #fff !important; }
+.gift-terms { color: rgba(255,255,255,.85) !important; margin: 22px auto 0 !important; }
+.gift-terms b { color: #fff !important; }
+.gift-cert { margin-bottom: 28px; }
+/* 23.12: «Подарите волшебство» — СВЕТЛЫЙ блок, фиолетовый сертификат на нём (её правка) */
+#podarok > .wrap { background: var(--cream) !important; border: 2px solid #f2c14e !important; color: var(--ink) !important; }
+#podarok h2 { color: #2a1238 !important; } #podarok h2 .gold { color: #a3285e !important; }
+#podarok .gift-txt p:not(.gift-terms) { color: var(--ink) !important; }
+#podarok .gift-terms, #podarok .gift-terms b { color: var(--ink-muted) !important; }
+#podarok .gift-terms b { color: #2a1238 !important; }
+/* 23.12: «Как это было» на фиолетовом (её правка) */
+#kak-bylo > .wrap { background: radial-gradient(ellipse at 80% 0%, #3b1a6a 0, var(--night) 65%) !important; border: 1.5px solid rgba(255,195,90,.6) !important; color: var(--on-night) !important; }
+#kak-bylo h2 { color: var(--gold) !important; } #kak-bylo h2 .plum { color: #fff !important; }
+/* 23.12: «Что говорят участницы» — тёмный фон, карточки отзывов белые (её вариант 1, на пробу) */
+#otzyvy > .wrap { background: radial-gradient(ellipse at 80% 0%, #3b1a6a 0, var(--night) 65%) !important; border: 1.5px solid rgba(255,195,90,.6) !important; color: var(--on-night) !important; }
+#otzyvy h2 { color: var(--gold) !important; } #otzyvy h2 .plum { color: #fff !important; }
+#otzyvy .eyebrow { color: var(--gold) !important; }
+#otzyvy .vrev figcaption, #otzyvy .vrev figcaption b { color: #fff !important; } #otzyvy .vrev figcaption span { color: rgba(255,255,255,.7) !important; }
+#otzyvy .quote { background: #fff !important; border: 0 !important; color: var(--ink) !important; }
+/* 23.12: «Для команд и компаний» — фиолетовый, крупный заголовок, подзаголовок мельче жирный, отзывы белые */
+#komandam > .wrap { background: radial-gradient(ellipse at 80% 0%, #3b1a6a 0, var(--night) 65%) !important; border: 1.5px solid rgba(255,195,90,.6) !important; color: var(--on-night) !important; }
+#komandam h2 { color: var(--gold) !important; font-size: clamp(1.9rem, 1.1rem + 2.6vw, 2.76rem) !important; margin-bottom: 20px !important; }
+#komandam .team-sub { font-weight: 700; font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem); line-height: 1.35; color: #fff; margin: 0 0 20px; text-align: center; }
+#komandam .lead { font-size: 18px !important; color: var(--on-night) !important; opacity: 1 !important; margin: 0 0 16px !important; }
+#komandam .lead.team-where { margin-bottom: 36px !important; }
+#komandam .sec-head { margin-bottom: 0 !important; max-width: 760px; margin-inline: auto; }
+#komandam .quote { background: #fff !important; color: var(--ink) !important; border: 0 !important; }
+#komandam .teams-quotes { gap: 20px; }
+/* 23.12: видео команд над текстовыми отзывами; «Ведущая» на фиолетовом (на пробу) */
+#komandam .teams-media { display: flex; justify-content: center; }
+#komandam .teams-media video { width: min(100%, 360px); height: auto; aspect-ratio: 9/16; border-radius: 22px; background: #000; }
+.ved2 > .wrap { background: radial-gradient(ellipse at 80% 0%, #3b1a6a 0, var(--night) 65%) !important; border: 1.5px solid rgba(255,195,90,.6) !important; color: var(--on-night) !important; }
+.ved2 h2 { color: var(--gold) !important; } .ved2 h2 .plum { color: #fff !important; }
+.ved2 .ved2-name { color: #fff !important; }
+.ved2 .ved2-list li { color: var(--on-night) !important; }
+/* 23.12: финал — только заголовок + кнопка, меньше воздуха под кнопкой */
+.final { padding-top: clamp(32px, 5vw, 56px) !important; padding-bottom: clamp(28px, 4vw, 48px) !important; }
+footer { padding-block: 24px !important; }
+.foot > .wrap { padding-block: 0 !important; }
+.final h2 { margin-bottom: 28px !important; }
+.menu-list .menu-games { color: #f47721 !important; margin-top: 4px; }
+.nav .nav-games { color: #f47721 !important; }
+/* 23.12: «Подробнее обо мне» — лёгкая контурная */
+.btn-soft { background: transparent !important; color: var(--gold) !important; border: 1.5px solid rgba(255,195,90,.7) !important; box-shadow: none !important; }
+.menu-list .menu-games { margin-top: 12px; }
+/* 23.12: в «Ведущей» все акценты оранжевые, кнопка «Подробнее» — оранжевый контур (её выбор) */
+.ved2 .btn-soft { color: #f47721 !important; border-color: #f47721 !important; }
+/* 23.12 десктоп-аудит: шапки блоков по центру на всю ширину; условия сертификата ровно под кнопкой */
+main .sec-head { max-width: none !important; margin-left: auto !important; margin-right: auto !important; justify-items: center; text-align: center; }
+@media (min-width: 821px) { #podarok .gift-terms { margin-left: 0 !important; text-align: left; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://olgaay.ru" target="_blank" rel="noopener"><img src="img/logo.webp" alt="Ольга Ай" width="151" height="128"></a>
+    <nav class="nav" aria-label="Разделы"><a href="#igra">Об&nbsp;игре</a><a href="#poluchite">Отличие подхода</a><a href="#blizhayshaya">Ближайшие даты</a><a href="#podarok">Подарочный сертификат</a><a href="#kak-bylo">Отзывы участниц</a><a href="#komandam">Для команд и&nbsp;компаний</a><a href="#vedushaya">О&nbsp;ведущей</a><a class="nav-games" href="https://olgaay.ru/businessgames/">Другие игры</a></nav>
+    <a class="button btn-orange head-cta" href="https://t.me/Olga_peri?text=%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B8%D0%B3%D1%80%D1%83%20%C2%AB%D0%9A%D0%B0%D1%80%D1%82%D0%B0%20%D0%B6%D0%B5%D0%BB%D0%B0%D0%BD%D0%B8%D0%B9%C2%BB" target="_blank" rel="noopener">Записаться</a>
+    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">Меню <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="menu-veil" hidden></div>
+<aside class="menu-panel" id="menu-panel" aria-label="Меню" tabindex="-1" hidden>
+  <button class="menu-close" type="button" aria-label="Закрыть меню">×</button>
+  <nav class="menu-list"><a href="#igra">Об&nbsp;игре</a><a href="#poluchite">Отличие подхода</a><a href="#blizhayshaya">Ближайшие даты</a><a href="#podarok">Подарочный сертификат</a><a href="#kak-bylo">Отзывы участниц</a><a href="#komandam">Для команд и&nbsp;компаний</a><a href="#vedushaya">О&nbsp;ведущей</a><a class="menu-games" href="https://olgaay.ru/businessgames/">Другие игры</a></nav>
+  <div class="menu-foot"><a class="button btn-orange menu-cta" href="https://t.me/Olga_peri?text=%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B8%D0%B3%D1%80%D1%83%20%C2%AB%D0%9A%D0%B0%D1%80%D1%82%D0%B0%20%D0%B6%D0%B5%D0%BB%D0%B0%D0%BD%D0%B8%D0%B9%C2%BB" target="_blank" rel="noopener">Записаться <svg class="arr" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</aside>
+
+<main id="top">
+  <div class="night">
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="starfall" aria-hidden="true"><i class="st" style="--x:32.4%;--s:8px;--d:8.8s;--dl:-0.6s;--dx:39px"></i><i class="st" style="--x:58.3%;--s:14px;--d:7.5s;--dl:-1.1s;--dx:-10px"></i><i class="dot" style="--x:55.1%;--s:6px;--d:11.8s;--dl:-1.6s;--dx:-33px"></i><i class="st" style="--x:94.8%;--s:14px;--d:10.1s;--dl:-0.6s;--dx:-33px"></i><i class="dot" style="--x:13.3%;--s:12px;--d:7.0s;--dl:-1.5s;--dx:-23px"></i><i class="dot" style="--x:18.1%;--s:14px;--d:10.0s;--dl:-2.4s;--dx:-48px"></i><i class="st" style="--x:56.4%;--s:14px;--d:7.4s;--dl:-8.8s;--dx:-9px"></i><i class="dot" style="--x:58.6%;--s:12px;--d:8.5s;--dl:-3.2s;--dx:-38px"></i><i class="st" style="--x:8.2%;--s:10px;--d:9.7s;--dl:-11.4s;--dx:28px"></i><i class="dot" style="--x:98.0%;--s:6px;--d:9.6s;--dl:-2.1s;--dx:-19px"></i><i class="dot" style="--x:42.2%;--s:18px;--d:6.5s;--dl:-7.3s;--dx:35px"></i><i class="dot" style="--x:34.0%;--s:10px;--d:10.2s;--dl:-7.5s;--dx:-5px"></i><i class="st" style="--x:94.5%;--s:12px;--d:10.9s;--dl:-0.8s;--dx:28px"></i><i class="dot" style="--x:57.8%;--s:18px;--d:11.8s;--dl:-3.7s;--dx:-14px"></i><i class="st" style="--x:2.3%;--s:12px;--d:8.5s;--dl:-7.9s;--dx:-1px"></i><i class="st" style="--x:28.7%;--s:18px;--d:7.7s;--dl:-5.1s;--dx:45px"></i><i class="st" style="--x:44.9%;--s:14px;--d:7.9s;--dl:-1.8s;--dx:-8px"></i><i class="st" style="--x:70.6%;--s:10px;--d:10.8s;--dl:-4.9s;--dx:-32px"></i><i class="st" style="--x:15.1%;--s:18px;--d:7.6s;--dl:-6.3s;--dx:11px"></i><i class="st" style="--x:0.4%;--s:12px;--d:9.7s;--dl:-7.9s;--dx:-22px"></i><i class="dot" style="--x:85.9%;--s:14px;--d:10.6s;--dl:-9.6s;--dx:-5px"></i><i class="st" style="--x:95.2%;--s:18px;--d:11.6s;--dl:-5.1s;--dx:-12px"></i><i class="st" style="--x:63.4%;--s:6px;--d:7.3s;--dl:-12.8s;--dx:-7px"></i><i class="st" style="--x:60.1%;--s:6px;--d:6.0s;--dl:-2.0s;--dx:-48px"></i><i class="st" style="--x:2.6%;--s:8px;--d:10.3s;--dl:-1.9s;--dx:-30px"></i><i class="st" style="--x:36.4%;--s:6px;--d:6.8s;--dl:-6.3s;--dx:57px"></i><i class="dot" style="--x:31.2%;--s:8px;--d:6.7s;--dl:-4.5s;--dx:-28px"></i><i class="dot" style="--x:16.1%;--s:6px;--d:7.4s;--dl:-12.4s;--dx:-17px"></i><i class="dot" style="--x:91.4%;--s:14px;--d:8.1s;--dl:-8.4s;--dx:-49px"></i><i class="st" style="--x:51.8%;--s:8px;--d:8.5s;--dl:-2.9s;--dx:5px"></i><i class="dot" style="--x:63.6%;--s:14px;--d:11.7s;--dl:-12.8s;--dx:42px"></i><i class="dot" style="--x:81.8%;--s:18px;--d:11.6s;--dl:-2.6s;--dx:-1px"></i><i class="st" style="--x:99.0%;--s:10px;--d:9.3s;--dl:-2.5s;--dx:13px"></i><i class="st" style="--x:80.9%;--s:18px;--d:12.9s;--dl:-12.4s;--dx:-16px"></i></div>
+      <div class="wrap">
+        <div class="hero-txt">
+          <p class="eyebrow">Профессиональная настольная игра</p>
+          <h1 id="hero-h"><img src="img/title.webp" alt="Карта желаний. Сказочный метод" width="1100" height="439"></h1>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sparkles"><i style="left:94.4%;top:25.1%;--s:4px;--c:#ffc94d;--d:1.81s;--dl:1.79s"></i><i class="st" style="left:18.6%;top:20.7%;--s:10px;--c:#ffc94d;--d:2.07s;--dl:0.32s"></i><i class="st" style="left:14.2%;top:7.7%;--s:8px;--c:#fff2c2;--d:3.52s;--dl:2.29s"></i><i style="left:17.9%;top:3.7%;--s:3px;--c:#ffb347;--d:1.53s;--dl:0.67s"></i><i style="left:25.2%;top:95.7%;--s:4px;--c:#ff5a3c;--d:2.54s;--dl:2.24s"></i><i style="left:88.5%;top:49.1%;--s:5px;--c:#ffd36b;--d:2.29s;--dl:1.93s"></i><i style="left:38.1%;top:4.1%;--s:4px;--c:#fff2c2;--d:2.53s;--dl:0.1s"></i><i style="left:77.1%;top:8.9%;--s:3px;--c:#ffb347;--d:3.26s;--dl:0.0s"></i><i class="st" style="left:83.7%;top:31.4%;--s:8px;--c:#ffd36b;--d:3.56s;--dl:1.39s"></i><i style="left:11.6%;top:31.0%;--s:5px;--c:#ffd36b;--d:2.14s;--dl:1.09s"></i><i style="left:82.0%;top:77.3%;--s:3px;--c:#ff5a3c;--d:1.42s;--dl:1.63s"></i><i class="st" style="left:73.2%;top:95.4%;--s:10px;--c:#ffb347;--d:2.52s;--dl:3.45s"></i><i class="st" style="left:8.5%;top:71.1%;--s:8px;--c:#f47721;--d:2.33s;--dl:0.75s"></i><i style="left:91.3%;top:53.1%;--s:3px;--c:#ff5a3c;--d:1.49s;--dl:0.51s"></i><i style="left:28.6%;top:87.5%;--s:3px;--c:#ffc94d;--d:1.56s;--dl:0.73s"></i><i class="st" style="left:15.7%;top:83.8%;--s:10px;--c:#ff5a3c;--d:3.23s;--dl:0.48s"></i><i style="left:66.6%;top:85.1%;--s:4px;--c:#ffb347;--d:3.2s;--dl:0.87s"></i><i style="left:79.8%;top:94.0%;--s:4px;--c:#ff5a3c;--d:2.91s;--dl:1.36s"></i><i style="left:11.3%;top:18.5%;--s:3px;--c:#f47721;--d:1.64s;--dl:1.79s"></i><i style="left:13.2%;top:22.5%;--s:4px;--c:#ffb347;--d:3.44s;--dl:3.42s"></i><i style="left:82.7%;top:4.5%;--s:5px;--c:#ffc94d;--d:1.87s;--dl:3.2s"></i><i class="st" style="left:93.8%;top:52.6%;--s:10px;--c:#f47721;--d:1.95s;--dl:0.16s"></i><i style="left:13.9%;top:87.0%;--s:4px;--c:#ff5a3c;--d:1.6s;--dl:0.48s"></i><i style="left:73.6%;top:76.6%;--s:3px;--c:#f47721;--d:2.44s;--dl:1.25s"></i><i style="left:85.6%;top:39.5%;--s:3px;--c:#f47721;--d:2.46s;--dl:2.56s"></i><i class="st" style="left:75.0%;top:76.9%;--s:10px;--c:#ffc94d;--d:2.6s;--dl:2.58s"></i><i class="st" style="left:46.8%;top:8.2%;--s:6px;--c:#ffd36b;--d:2.17s;--dl:2.4s"></i><i style="left:83.5%;top:12.9%;--s:3px;--c:#fff2c2;--d:3.3s;--dl:2.0s"></i><i style="left:25.2%;top:7.6%;--s:3px;--c:#ffc94d;--d:2.74s;--dl:0.28s"></i><i class="st" style="left:82.7%;top:77.0%;--s:8px;--c:#ffc94d;--d:3.0s;--dl:1.36s"></i><i style="left:35.7%;top:83.9%;--s:3px;--c:#ff5a3c;--d:1.91s;--dl:2.44s"></i><i style="left:22.8%;top:77.7%;--s:4px;--c:#f47721;--d:2.54s;--dl:2.64s"></i><i style="left:23.6%;top:6.4%;--s:4px;--c:#ffb347;--d:2.12s;--dl:2.33s"></i><i style="left:10.0%;top:3.1%;--s:4px;--c:#fff2c2;--d:3.34s;--dl:1.35s"></i><i style="left:87.2%;top:27.8%;--s:4px;--c:#ffd36b;--d:2.49s;--dl:2.93s"></i><i class="st" style="left:43.1%;top:88.5%;--s:10px;--c:#ff5a3c;--d:2.44s;--dl:3.24s"></i><i class="st" style="left:11.8%;top:82.7%;--s:6px;--c:#fff2c2;--d:2.98s;--dl:2.95s"></i><i style="left:13.5%;top:59.2%;--s:3px;--c:#ffc94d;--d:2.01s;--dl:2.13s"></i><i class="st" style="left:89.8%;top:52.8%;--s:10px;--c:#f47721;--d:1.82s;--dl:2.69s"></i><i style="left:53.2%;top:88.1%;--s:3px;--c:#ffd36b;--d:3.56s;--dl:0.4s"></i><i class="st" style="left:11.9%;top:7.4%;--s:6px;--c:#ffb347;--d:3.51s;--dl:2.4s"></i><i style="left:69.5%;top:8.9%;--s:3px;--c:#ffd36b;--d:3.06s;--dl:1.87s"></i><i class="st" style="left:69.0%;top:87.9%;--s:6px;--c:#fff2c2;--d:2.59s;--dl:3.31s"></i><i class="st" style="left:5.8%;top:9.3%;--s:8px;--c:#ffb347;--d:3.27s;--dl:2.45s"></i><i class="st" style="left:43.1%;top:8.7%;--s:10px;--c:#ffd36b;--d:1.83s;--dl:3.11s"></i><i class="st" style="left:12.1%;top:85.1%;--s:6px;--c:#ffb347;--d:2.42s;--dl:2.28s"></i><i class="st" style="left:80.9%;top:78.3%;--s:8px;--c:#fff2c2;--d:3.56s;--dl:3.42s"></i><i class="st" style="left:95.0%;top:58.7%;--s:8px;--c:#ffd36b;--d:3.09s;--dl:1.71s"></i><i class="st" style="left:16.6%;top:64.0%;--s:6px;--c:#ff5a3c;--d:2.91s;--dl:3.21s"></i><i class="st" style="left:80.6%;top:89.4%;--s:10px;--c:#ffc94d;--d:3.48s;--dl:1.72s"></i><i style="left:86.6%;top:69.9%;--s:5px;--c:#ffb347;--d:3.23s;--dl:1.97s"></i><i class="st" style="left:7.8%;top:31.3%;--s:8px;--c:#fff2c2;--d:3.5s;--dl:3.05s"></i><i style="left:12.3%;top:29.4%;--s:3px;--c:#ffd36b;--d:2.51s;--dl:2.12s"></i><i class="st" style="left:13.8%;top:39.1%;--s:8px;--c:#ffd36b;--d:2.6s;--dl:3.46s"></i><i class="st" style="left:97.8%;top:69.0%;--s:8px;--c:#ff5a3c;--d:3.43s;--dl:2.8s"></i><i style="left:44.0%;top:97.8%;--s:4px;--c:#ff5a3c;--d:2.15s;--dl:3.15s"></i><i class="st" style="left:11.2%;top:41.9%;--s:8px;--c:#ffb347;--d:2.76s;--dl:3.24s"></i><i style="left:89.7%;top:57.0%;--s:3px;--c:#f47721;--d:2.91s;--dl:1.13s"></i><i style="left:82.7%;top:4.1%;--s:4px;--c:#ffd36b;--d:2.94s;--dl:3.08s"></i><i style="left:15.6%;top:82.1%;--s:4px;--c:#fff2c2;--d:2.58s;--dl:3.02s"></i><i style="left:16.5%;top:8.3%;--s:4px;--c:#f47721;--d:1.91s;--dl:2.59s"></i><i class="st" style="left:87.2%;top:21.9%;--s:6px;--c:#ffb347;--d:3.36s;--dl:0.68s"></i><i style="left:80.4%;top:22.0%;--s:4px;--c:#ff5a3c;--d:1.69s;--dl:0.31s"></i><i style="left:83.8%;top:82.2%;--s:3px;--c:#f47721;--d:1.61s;--dl:1.99s"></i><i class="st" style="left:88.3%;top:81.9%;--s:6px;--c:#ffb347;--d:2.51s;--dl:2.4s"></i><i class="st" style="left:2.2%;top:6.7%;--s:10px;--c:#ffb347;--d:1.72s;--dl:0.65s"></i><i style="left:69.1%;top:84.0%;--s:5px;--c:#ffd36b;--d:3.44s;--dl:0.33s"></i><i style="left:87.5%;top:90.2%;--s:3px;--c:#ff5a3c;--d:3.08s;--dl:1.14s"></i><i style="left:8.3%;top:68.8%;--s:4px;--c:#ffc94d;--d:2.72s;--dl:0.05s"></i><i class="st" style="left:90.6%;top:58.7%;--s:8px;--c:#ff5a3c;--d:2.4s;--dl:2.59s"></i><i style="left:97.8%;top:22.5%;--s:3px;--c:#ffd36b;--d:2.53s;--dl:0.05s"></i><i class="st" style="left:85.2%;top:5.9%;--s:8px;--c:#fff2c2;--d:2.65s;--dl:0.67s"></i><i class="st" style="left:69.0%;top:3.7%;--s:6px;--c:#ff5a3c;--d:3.34s;--dl:2.43s"></i><i class="st" style="left:43.5%;top:10.4%;--s:6px;--c:#f47721;--d:2.06s;--dl:0.35s"></i><i style="left:92.1%;top:61.5%;--s:5px;--c:#fff2c2;--d:2.14s;--dl:2.31s"></i><i class="st" style="left:65.9%;top:82.9%;--s:10px;--c:#ff5a3c;--d:2.81s;--dl:2.45s"></i><i style="left:86.4%;top:43.4%;--s:3px;--c:#ff5a3c;--d:3.03s;--dl:0.9s"></i><i style="left:28.3%;top:18.9%;--s:5px;--c:#fff2c2;--d:1.95s;--dl:3.17s"></i><i style="left:3.1%;top:35.8%;--s:3px;--c:#ffd36b;--d:2.8s;--dl:2.83s"></i><i style="left:95.7%;top:34.8%;--s:4px;--c:#ff5a3c;--d:2.25s;--dl:3.4s"></i></div>
+            <img class="sun" src="img/sun.webp" alt="" width="900" height="897">
+            <img class="girl" src="img/heroine.webp" alt="" width="418" height="615">
+          </div>
+          <p class="hero-sub">Совершенно новый подход<br>к&nbsp;загадыванию желаний!</p>
+          <div class="hero-cta">
+            <a class="button btn-orange" href="#blizhayshaya">Ближайшая игра <svg class="arr" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button btn-ghost-night" href="#igra">Об игре</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey" id="igra" aria-labelledby="igra-h">
+      <div class="wrap">
+        <div class="slider" aria-roledescription="карусель" aria-label="Фото игры">
+          <ul class="sl-track"><li><img src="img/sl/s3.jpg" alt="Звёзды-ресурсы на солнце" width="1200" height="900" loading="eager"></li><li><img src="img/sl/s4.jpg" alt="Фигурка волшебника на планете" width="1200" height="900" loading="lazy"></li><li><img src="img/sl/s5.jpg" alt="Фигурки героев на поле" width="1200" height="900" loading="lazy"></li><li><img src="img/sl/s7.jpg" alt="Планета с картами" width="1200" height="900" loading="lazy"></li><li><img src="img/sl/s8.jpg" alt="Фигурка с прялкой" width="1200" height="900" loading="lazy"></li><li><img src="img/sl/s9.jpg" alt="Карты и буклет игры" width="1200" height="900" loading="lazy"></li><li><img src="img/sl/s11.jpg" alt="Вопрос сказочного героя" width="1200" height="900" loading="lazy"></li></ul>
+          <button class="sl-arrow prev" type="button" aria-label="Назад"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="sl-arrow next" type="button" aria-label="Вперёд"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="sl-dots" aria-hidden="true"></div>
+        </div>
+        <div class="txt">
+          <h2 id="igra-h">Вы отправитесь в&nbsp;сказочное путешествие</h2>
+          <p><b>«Карта желаний. Сказочный метод»</b>&nbsp;— это совершенно новый подход к&nbsp;загадыванию желаний и&nbsp;выстраиванию стратегии их&nbsp;достижения с&nbsp;помощью силы сказок и&nbsp;их&nbsp;героев.</p>
+          <p>Архетипичные сюжеты и&nbsp;герои, которых мы&nbsp;встречаем в&nbsp;сказках, живут в&nbsp;психике каждого из&nbsp;нас.</p>
+          <p>Они подсвечивают <b>сильные стороны и&nbsp;варианты действий</b>, которые мы&nbsp;сами не&nbsp;видим, если слишком увязли в&nbsp;привычном сценарии поведения.</p>
+          <p>Игра поможет преодолеть рутинный сценарий жизни, посмотреть на&nbsp;задачи под&nbsp;другим углом и&nbsp;найти ответ.</p>
+          <p class="authors-line"><b>Авторы игры:</b><br>Ольга Грищенко&nbsp;— автор и&nbsp;разработчик настольных бизнес&#8209;игр, эксперт по&nbsp;переговорам<br>Анастасия Соликова&nbsp;— сказкотерапевт, автор метафорических карт и&nbsp;терапевтических сказок.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="planets" id="planety" aria-labelledby="planety-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="planety-h">Вас ждут 8&nbsp;волшебных планет</h2>
+          <p>На&nbsp;каждой вы&nbsp;проживёте приключение, которое поможет превратить желания в&nbsp;цели и&nbsp;выстроить рабочую стратегию по&nbsp;их&nbsp;достижению:</p>
+        </div>
+        <ol class="p-list">
+          <li class="p-item"><div class="p-pic"><img src="img/planet1.webp" alt="" width="360" height="236" decoding="async"></div><div class="p-txt"><h3>Планета сценариев</h3><p>Поймёте свою стратегию достижения целей и&nbsp;улучшите её</p></div></li>
+          <li class="p-item"><div class="p-pic"><img src="img/planet2.webp" alt="" width="360" height="205" decoding="async"></div><div class="p-txt"><h3>Планета демонов</h3><p>Обнаружите установки, которые мешают действовать, и&nbsp;научитесь от&nbsp;них избавляться</p></div></li>
+          <li class="p-item"><div class="p-pic"><img src="img/planet3.webp" alt="" width="360" height="311" decoding="async"></div><div class="p-txt"><h3>Планета «А&nbsp;что, так можно было?»</h3><p>Сломаете шаблоны мышления и&nbsp;научитесь не&nbsp;бояться больших целей</p></div></li>
+          <li class="p-item"><div class="p-pic"><img src="img/planet4.webp" alt="" width="306" height="360" decoding="async"></div><div class="p-txt"><h3>Планета суперсилы</h3><p>Проведёте ревизию сильных сторон и&nbsp;ресурсов и&nbsp;найдёте неожиданные способы их&nbsp;применения</p></div></li>
+          <li class="p-item"><div class="p-pic"><img src="img/planet5.webp" alt="" width="360" height="360" decoding="async"></div><div class="p-txt"><h3>Планета предсказаний</h3><p>Научитесь осознанно планировать желаемое будущее</p></div></li>
+          <li class="p-item"><div class="p-pic"><img src="img/planet6.webp" alt="" width="346" height="360" decoding="async"></div><div class="p-txt"><h3>Самая необычная планета</h3><p>Её&nbsp;название узнают только игроки 🤫</p></div></li>
+          <li class="p-item"><div class="p-pic"><img src="img/planet7.webp" alt="" width="360" height="278" decoding="async"></div><div class="p-txt"><h3>Планета артефактов</h3><p>Найдёте внутренний ресурс, который поможет дойти до&nbsp;цели и&nbsp;не&nbsp;выгореть по&nbsp;пути</p></div></li>
+          <li class="p-item"><div class="p-pic"><img src="img/planet8.webp" alt="" width="360" height="280" decoding="async"></div><div class="p-txt"><h3>Планета первых шагов</h3><p>Запланируете реальные действия на&nbsp;пути к&nbsp;цели&nbsp;— такие, которые захочется выполнять</p></div></li>
+        </ol>
+        <div class="pl-cta"><a class="button btn-orange" href="#blizhayshaya">Хочу на&nbsp;игру <svg class="arr" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec otl4" id="poluchite" aria-labelledby="otl-h">
+    <div class="wrap">
+      <h2 id="otl-h">Отличие подхода</h2>
+      <p class="o4-q">Чем игра принципиально отличается от&nbsp;других карт желаний?</p>
+      <div class="o4-two">
+        <p>Классическая карта желаний&nbsp;— приятное времяпрепровождение в&nbsp;женском круге и&nbsp;инструмент визуализации.</p>
+        <p>Игра «Карта желаний. Сказочный метод»&nbsp;— это совсем другая работа.</p>
+        <p>Мы&nbsp;не&nbsp;будем составлять список стандартных мечтаний, многие из&nbsp;которых и&nbsp;вовсе навязаны нам обществом.</p>
+        <p>Мы&nbsp;будем находить ваши истинные мечты&nbsp;— те, что соответствуют вашему портрету личности и&nbsp;глубинным ценностям, реально зажигают, вдохновляют и&nbsp;дают суперсилу для их&nbsp;воплощения.</p>
+        <p>Игра «Карта желаний. Сказочный метод»&nbsp;— это микс коучинга и&nbsp;сказкотерапии: работа и&nbsp;с&nbsp;логикой, и&nbsp;с&nbsp;глубинными сценариями поведения.</p>
+      </div>
+      <p class="o4-lead">Желания не&nbsp;исполняются от&nbsp;ритуалов. Они исполняются, когда вы&nbsp;понимаете:</p>
+      <ol class="o4-path"><li><span class="o4-dot"><svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z' fill='#ffc35a'/></svg></span><p>чего на&nbsp;самом деле хотите;</p></li><li><span class="o4-dot"><svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z' fill='#ffc35a'/></svg></span><p>кто вы&nbsp;в&nbsp;своей истории;</p></li><li><span class="o4-dot"><svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z' fill='#ffc35a'/></svg></span><p>что вас тормозит;</p></li><li><span class="o4-dot"><svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z' fill='#ffc35a'/></svg></span><p>что вдохновляет;</p></li><li><span class="o4-dot"><svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z' fill='#ffc35a'/></svg></span><p>и&nbsp;какие шаги нужно сделать.</p></li></ol>
+      <p class="o4-quote">Желание без стратегии достижения&nbsp;— просто фантазия</p>
+      <p class="o4-end"><b>Игра подходит для тех, кто планирует реальные результаты в&nbsp;2027&nbsp;году, и&nbsp;готов создавать чудеса самостоятельно!</b></p>
+    </div>
+  </section>
+
+  <section class="sec" id="blizhayshaya" aria-labelledby="next-h">
+    <div class="wrap">
+      <div class="afisha afisha2">
+        <div class="af-head">
+          <h2 id="next-h">Ближайшие игры</h2>
+        </div>
+        <div class="af-cur" role="group" aria-label="Валюта">
+          <button type="button" class="af-cur-btn is-on" data-cur="rub" aria-pressed="true">₽ рубли</button>
+          <button type="button" class="af-cur-btn" data-cur="try" aria-pressed="false">₺ лиры</button>
+        </div>
+        <div class="af-events">
+          <div class="af-ev">
+            <div class="af-date">
+              <span class="af-day">17</span>
+              <span class="af-month">января</span>
+              <span class="af-time">12:00 МСК · онлайн</span>
+            </div>
+            <p class="af-info">Онлайн · 3&nbsp;часа · <span style="white-space:nowrap">до 5 человек</span></p>
+            <p class="af-price"><s class="af-old" data-rub="5 500 ₽" data-try="3 500 ₺">5 500 ₽</s> <b class="af-new" data-rub="3 500 ₽" data-try="2 200 ₺">3 500 ₽</b></p>
+            <p class="af-until">до 31 декабря 2026</p>
+          </div>
+          <div class="af-ev">
+            <div class="af-date">
+              <span class="af-day">20</span>
+              <span class="af-month">января</span>
+              <span class="af-time">12:00 · Стамбул</span>
+            </div>
+            <p class="af-info">Вживую · 4&nbsp;часа · <span style="white-space:nowrap">до 6 человек</span></p>
+            <p class="af-price"><s class="af-old" data-rub="5 500 ₽" data-try="3 500 ₺">5 500 ₽</s> <b class="af-new" data-rub="3 500 ₽" data-try="2 200 ₺">3 500 ₽</b></p>
+            <p class="af-until">до 31 декабря 2026</p>
+          </div>
+        </div>
+        <div class="af-bonus"><span class="af-gift" aria-hidden="true">🎁</span><div><span class="af-bonus-k">Подарок</span><span class="af-bonus-v">ИИ&#8209;помощник на&nbsp;год</span></div></div>
+        <a class="button btn-orange" href="https://t.me/Olga_peri?text=%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B8%D0%B3%D1%80%D1%83%20%C2%AB%D0%9A%D0%B0%D1%80%D1%82%D0%B0%20%D0%B6%D0%B5%D0%BB%D0%B0%D0%BD%D0%B8%D0%B9%C2%BB" target="_blank" rel="noopener">Записаться на&nbsp;игру <svg class="arr" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section class="gift" id="podarok" aria-labelledby="gift-h">
+    <div class="wrap">
+      <div class="gift-video"><video src="img/gift_santa.mp4" poster="img/gift_santa_poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="Анимация: Дед Мороз приносит игру «Карта желаний» под ёлку"></video></div>
+      <div class="gift-txt">
+        <h2 id="gift-h">Подарите <span class="gold">волшебство</span></h2>
+        <p>Сертификат на&nbsp;игру «Карта желаний. Сказочный метод»&nbsp;— подарок, который не&nbsp;пылится на&nbsp;полке, а&nbsp;помогает близкому человеку весь год идти к&nbsp;своему главному желанию</p>
+        <img class="gift-cert" src="img/cert_preview.jpg" alt="Подарочный сертификат «Карта желаний. Сказочный метод»" width="1100" height="778" loading="lazy">
+        <a class="button btn-orange" href="https://t.me/Olga_peri?text=%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BE%D0%B1%D1%80%D0%B5%D1%81%D1%82%D0%B8%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D0%B8%D0%B3%D1%80%D1%83%20%C2%AB%D0%9A%D0%B0%D1%80%D1%82%D0%B0%20%D0%B6%D0%B5%D0%BB%D0%B0%D0%BD%D0%B8%D0%B9%C2%BB" target="_blank" rel="noopener">Хочу подарить</a>
+        <p class="gift-terms"><b>Условия использования:</b><br>Срок действия сертификата&nbsp;— 6&nbsp;месяцев.<br>При невозможности попасть на&nbsp;ближайшую игру, человек может принять участие в&nbsp;любой другой проводимой ведущей игре на&nbsp;выбор, в&nbsp;живом формате или онлайн.<br>Предварительная запись обязательна</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="kak-bylo" aria-labelledby="bylo-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="bylo-h">Как это <span class="plum">было</span></h2>
+      </div>
+      <div class="gallery">
+        <figure class="wide"><img src="img/g008.jpg" alt="Участницы за игровым столом" width="640" height="427" loading="lazy"></figure>
+        <figure><img src="img/g009_34.jpg" alt="Общее фото участниц у ёлки" width="640" height="853" loading="lazy"></figure>
+        <figure><img src="img/g000.jpg" alt="Коробка игры и карты на столе" width="935" height="1400" loading="lazy"></figure>
+        <figure><img src="img/g007.jpg" alt="Участницы обсуждают карты" width="640" height="959" loading="lazy"></figure>
+        <figure><img src="img/g_terrace.jpg" alt="Участницы игры с коробкой «Карты желаний» на террасе с видом на море" width="960" height="1280" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="otzyvy" aria-labelledby="otz-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Отзывы</p>
+        <h2 id="otz-h">Что говорят <span class="plum">участницы</span></h2>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote><p>«Благодарю тебя за&nbsp;добрую и&nbsp;тёплую встречу, организацию уютного пространства✨ За&nbsp;глубокую игру, которая показала новые грани позволения🌿 Иногда нужно просто выдохнуть, отпустить контроль и&nbsp;позволить себе прикоснуться к&nbsp;волшебству❤️</p><p>В&nbsp;игре увидела то, что мне было важно🙏 и&nbsp;свои приоритеты, и&nbsp;свою лидирующую роль. Если кратко, поняла, что моя Золушка уже вышла за&nbsp;принца, можно переставать быть матушкой-заботушкой и&nbsp;держать фокус на&nbsp;себе))»</p></blockquote>
+          <figcaption class="who"><img src="img/ava_anastasia.jpg" alt="" width="56" height="56" loading="lazy"><span><b>Анастасия С.</b><span>психолог, лайф-стратег · игра в&nbsp;декабре 2025</span></span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>«Спасибо большое за&nbsp;игру! Вечером она у&nbsp;меня ещё распаковывалась, много интересных и&nbsp;важных для себя инсайтов я&nbsp;получила👍 Мне очень понравились твои вопросы, которые ты бережно задавала участникам в&nbsp;процессе, они были очень к&nbsp;месту. А&nbsp;ещё в&nbsp;твоём поле всегда много харизматичных личностей, и&nbsp;это тоже сделало нашу игру особенно интересной🔥 Благодарю за&nbsp;возможность поиграть в&nbsp;новогодние дни в&nbsp;эту красивую яркую игру🎄✨»</blockquote>
+          <figcaption class="who"><img src="img/ava_olga_e.jpg" alt="" width="56" height="56" loading="lazy"><span><b>Ольга Э.</b><span>неопсихолог, основатель русскоязычного сообщества в&nbsp;Анталии · игра в&nbsp;декабре 2025</span></span></figcaption>
+        </figure>
+      </div>
+      <div class="reviews">
+        <figure class="vrev">
+          <video src="img/review_anastasia.mp4" poster="img/review_anastasia_poster.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+          <figcaption><b>Анастасия С.</b><span>психолог, лайф-стратег</span></figcaption>
+        </figure>
+        <figure class="vrev">
+          <video src="img/review_elena.mp4" poster="img/review_elena_poster.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+          <figcaption><b>Елена Д.</b><span>риелтор, цифровой психолог</span></figcaption>
+        </figure>
+        <figure class="vrev">
+          <video src="img/review_assel.mp4" poster="img/review_assel_poster.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+          <figcaption><b>Ассель</b><span>предприниматель</span></figcaption>
+        </figure>
+        <figure class="vrev">
+          <video src="img/review_maria.mp4" poster="img/review_maria_poster.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+          <figcaption><b>Мария С.</b><span>коуч, арт-терапевт</span></figcaption>
+        </figure>
+        <figure class="vrev">
+          <video src="img/review_anastasia_p.mp4" poster="img/review_anastasia_p_poster.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+          <figcaption><b>Анастасия П.</b><span>психолог</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec teams" id="komandam" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="team-h">Для команд и&nbsp;компаний</h2>
+        <p class="lead">«Карта желаний» работает не&nbsp;только для личных целей. Для команды это способ увидеть, чем горит каждый сотрудник/&nbsp;партнёр, где страхи и&nbsp;препятствия и&nbsp;куда вы идёте вместе.</p>
+        <p class="lead team-where">Отзывы о&nbsp;стратегической сессии на&nbsp;основе игры для лидеров экосистемы Turkey Drive, Анталия, май 2024.</p>
+      </div>
+      <div class="teams-grid">
+        <div class="teams-media">
+          <video src="img/turkey_drive.mp4" poster="img/turkey_drive_poster.jpg" controls playsinline preload="none" width="540" height="960"></video>
+        </div>
+        <div class="teams-quotes">
+          <figure class="quote">
+            <blockquote><p>«Как лидеру сообщества мне было важно увидеть, чем они горят, как они горят, насколько они горят этой собственной идеей, какие у&nbsp;них есть страхи, есть препятствия. Это такая дорожная карта в&nbsp;работе с&nbsp;партнёрами.</p><p>Меня поразил метод сказочных героев&nbsp;— насколько он чётко отображает каждого партнёра, и&nbsp;в&nbsp;том числе меня.»</p></blockquote>
+            <figcaption><b>Дарья Бильген</b><span>основатель экосистемы Turkey Drive</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote><p>«Мы реально как одна паутина, и&nbsp;каждый дополняет друг друга.</p><p>Сегодня здесь я&nbsp;поняла, что у&nbsp;нас есть общие цели, интересы, мы идём к&nbsp;одному общему большому делу. И&nbsp;если мы будем большой сплочённой командой, мы поможем друг другу реализовать наши цели и&nbsp;мечты и&nbsp;стать одним из&nbsp;самых больших мировых международных сообществ.»</p></blockquote>
+            <figcaption><b>Олеся Ш.</b><span>партнёр экосистемы Turkey Drive</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote><p>«Очень необычная для меня игра и&nbsp;такой инсайт, что сказка&nbsp;— это не&nbsp;только про наши мечты, что&#8209;то детское, а&nbsp;это вообще про бизнес и&nbsp;про наши сценарии.</p><p>Очень круто, всё в&nbsp;точку. Благодарю!»</p></blockquote>
+            <figcaption><b>Кристина Т.</b><span>инвестор, финсоветник, партнёр экосистемы Turkey Drive</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote><p>«Я&nbsp;вообще не&nbsp;ожидала такой формат. Очень много инсайтов, очень много подтверждений. Мне прямо не&nbsp;хватало чего&#8209;то такого завершающего, подсказок.</p><p>Такие правильные вопросы, и&nbsp;вообще в&nbsp;принципе бережная игра.»</p></blockquote>
+            <figcaption><b>Мария Т.</b><span>продюсер, партнёр экосистемы Turkey Drive</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote><p>«Игра очень красивая, и&nbsp;ценные смыслы получаешь после каждого хода.»</p></blockquote>
+            <figcaption><b>Ольга Э.</b><span>основатель русскоязычного сообщества в&nbsp;Анталии, партнёр экосистемы Turkey Drive</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote><p>«Настольные игры не&nbsp;люблю искренне. Я&nbsp;всё время ищу какие&#8209;то другие пути&nbsp;— через книги, через философские семинары. Но&nbsp;сегодня в&nbsp;этой прекрасной компании я&nbsp;получила удовольствие.»</p></blockquote>
+            <figcaption><b>Катерина С.</b><span>партнёр экосистемы Turkey Drive</span></figcaption>
+          </figure>
+        </div>
+        <div class="teams-video">
+          <a class="button btn-orange teams-cta" href="https://t.me/Olga_peri?text=%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B5%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D1%83%D1%8E%20%D1%81%D0%B5%D1%81%D1%81%D0%B8%D1%8E%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B" target="_blank" rel="noopener">Обсудить стратсессию <svg class="arr" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec sec-alt ved2" id="vedushaya" aria-labelledby="ved-h">
+    <div class="wrap ved2-grid">
+      <figure class="ved2-img"><img src="img/about-olga.jpg" alt="Ольга Ай с&nbsp;карточками игры" width="854" height="854" loading="lazy"></figure>
+      <div class="ved2-body">
+        <h2 id="ved-h">Ведущая <span class="plum">игры</span></h2>
+        <p class="ved2-name">Ольга Ай</p>
+        <ul class="ved2-list">
+          <li>Маркетолог&#8209;смысловик, эксперт по&nbsp;запускам обучающих продуктов</li>
+          <li>Бизнес&#8209;тренер в&nbsp;сфере продаж, маркетинга и&nbsp;личного бренда, ведущая 13&#8209;ти бизнес&#8209;игр и&nbsp;4&#8209;х <span class="nw-wide">трансформационно-психологических</span></li>
+          <li>Автор игровой обучающей программы по&nbsp;созданию продающего wow&#8209;контента</li>
+          <li>Специалист по&nbsp;ИИ&#8209;автоматизации</li>
+        </ul>
+        <div class="soc-icons" aria-label="Мои соцсети"><a href="https://t.me/Olga_peri" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.5zM9.4 14.6l9-5.7c.4-.3.8-.1.5.2l-7.7 7-.3 3.3-1.5-4.8z"/></svg></a><a href="https://www.instagram.com/olga_peri/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a></div>
+        <div><a class="button btn-orange btn-soft" href="https://olgaay.ru" target="_blank" rel="noopener">Подробнее обо&nbsp;мне <svg class="arr" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="night final" aria-labelledby="final-h">
+    <div class="wrap">
+      <img class="title2" src="img/clouds.webp" alt="" width="900" height="348" loading="lazy">
+      <h2 id="final-h">Готовы не&nbsp;ждать чудес, а&nbsp;создавать их&nbsp;сами?</h2>
+      <a class="button btn-orange" href="https://t.me/Olga_peri?text=%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B8%D0%B3%D1%80%D1%83%20%C2%AB%D0%9A%D0%B0%D1%80%D1%82%D0%B0%20%D0%B6%D0%B5%D0%BB%D0%B0%D0%BD%D0%B8%D0%B9%C2%BB" target="_blank" rel="noopener">Записаться в&nbsp;Telegram</a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 OLGA AY. Все права защищены.</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.getElementById('menu-btn'), p=document.getElementById('menu-panel'), v=document.querySelector('.menu-veil'), c=p.querySelector('.menu-close');
+  function set(o){ p.hidden=!o; v.hidden=!o; b.setAttribute('aria-expanded',String(o)); document.body.classList.toggle('menu-open',o); if(o) p.focus(); else b.focus(); }
+  b.addEventListener('click',function(){ set(true); }); c.addEventListener('click',function(){ set(false); }); v.addEventListener('click',function(){ set(false); });
+  p.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !p.hidden) set(false); });
+})();
+</script>
+<script>
+/* 23.12 переключатель валюты в афише (её просьба: лиры / рубли) */
+(function(){
+  var btns=document.querySelectorAll('.af-cur-btn');
+  function set(cur){
+    btns.forEach(function(b){var on=b.dataset.cur===cur;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+    document.querySelectorAll('.af-price [data-rub]').forEach(function(el){el.textContent=el.dataset[cur];});
+    try{localStorage.setItem('wm-cur',cur);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.cur);});});
+  try{var c=localStorage.getItem('wm-cur');if(c==='try'||c==='rub')set(c);}catch(e){}
+})();
+</script>
+</body>
+</html>
