@@ -630,6 +630,12 @@ main .sec-head { max-width: none !important; margin-left: auto !important; margi
 .foot .foot-soc a { width: 42px; height: 42px; color: #2a1238; }
 .foot .foot-soc svg { width: 22px; height: 22px; }
 @media (max-width: 859px) { .foot > .wrap { flex-direction: column-reverse; justify-content: center; text-align: center; } }
+/* 24.12 v109: футер — только белые значки, без подложки; «Сказочное путешествие» — текст на ширину слайдера; подзаголовок планет — на ширину карточек */
+.foot .foot-soc a { background: transparent !important; box-shadow: none !important; color: #fff !important; width: 36px; height: 36px; }
+.foot .foot-soc a:hover { background: transparent !important; color: var(--gold) !important; transform: none; }
+.foot .foot-soc svg { width: 26px; height: 26px; }
+.journey .txt { max-width: 860px; }
+.planets .head p { max-width: 900px; }
 </style>
 
 <header class="top">
@@ -683,7 +689,7 @@ main .sec-head { max-width: none !important; margin-left: auto !important; margi
           <p>Архетипичные сюжеты и&nbsp;герои, которых мы&nbsp;встречаем в&nbsp;сказках, живут в&nbsp;психике каждого из&nbsp;нас.</p>
           <p>Они подсвечивают <b>сильные стороны и&nbsp;варианты действий</b>, которые мы&nbsp;сами не&nbsp;видим, если слишком увязли в&nbsp;привычном сценарии поведения.</p>
           <p>Игра поможет преодолеть рутинный сценарий жизни, посмотреть на&nbsp;задачи под&nbsp;другим углом и&nbsp;найти ответ.</p>
-          <p class="authors-line"><b>Авторы игры:</b><br>Ольга Грищенко&nbsp;— автор и&nbsp;разработчик настольных бизнес&#8209;игр, эксперт по&nbsp;переговорам<br>Анастасия Соликова&nbsp;— сказкотерапевт, автор метафорических карт и&nbsp;терапевтических сказок.</p>
+          <p class="authors-line"><b>Авторы игры:</b><br><br>Ольга Грищенко&nbsp;— автор и&nbsp;разработчик настольных бизнес&#8209;игр, эксперт по&nbsp;переговорам<br><br>Анастасия Соликова&nbsp;— сказкотерапевт, автор метафорических карт и&nbsp;терапевтических сказок.</p>
         </div>
       </div>
     </section>
