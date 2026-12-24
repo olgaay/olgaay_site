@@ -587,6 +587,30 @@ footer { padding-block: 24px !important; }
 /* 23.12 десктоп-аудит: шапки блоков по центру на всю ширину; условия сертификата ровно под кнопкой */
 main .sec-head { max-width: none !important; margin-left: auto !important; margin-right: auto !important; justify-items: center; text-align: center; }
 @media (min-width: 821px) { #podarok .gift-terms { margin-left: 0 !important; text-align: left; } }
+
+/* 24.12 v105: десктоп — первый экран в 2 колонки (текст+кнопки слева, солнце справа), её правка */
+@media (min-width: 900px) {
+  .hero .wrap { padding-block: 24px 40px; }
+  .hero-txt { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: "eye art" "h1 art" "sub art" "cta art"; align-content: center; column-gap: clamp(24px, 4vw, 64px); row-gap: 20px; width: 100%; }
+  .hero .eyebrow { grid-area: eye; align-self: end; }
+  .hero h1 { grid-area: h1; }
+  .hero-sub { grid-area: sub; }
+  .hero-cta { grid-area: cta; align-self: start; }
+  .hero-art { grid-area: art; align-self: center; width: min(520px, 100%, calc((100vh - 120px) / 1.05)); }
+}
+/* 24.12 v105: «Как это было» десктоп — 3 колонки: широкое фото + 1 сверху, 3 снизу, ровные строки */
+@media (min-width: 761px) {
+  .gallery { grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(220px, 24vw, 340px); }
+  .gallery figure, .gallery figure.wide { aspect-ratio: auto; height: 100%; }
+}
+/* 24.12 v106: планеты — воздух внутри карточек (слева/справа) и отступ от названия до текста, её правка */
+.p-item { padding: 22px clamp(22px, 3.5vw, 44px); column-gap: clamp(24px, 3vw, 40px); }
+.p-txt { gap: 12px; }
+/* 24.12 v106: условия сертификата — во всю ширину сертификата, без «лесенки» */
+#podarok .gift-terms { max-width: 520px; text-wrap: pretty !important; }
+/* 24.12 v106: видеоотзывы — одинокое видео в последнем ряду по центру (её правка): flex с переносом и центровкой */
+.reviews { display: flex; flex-wrap: wrap; justify-content: center; }
+.reviews .vrev { flex: 0 1 340px; min-width: 240px; }
 </style>
 
 <header class="top">
