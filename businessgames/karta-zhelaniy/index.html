@@ -611,6 +611,14 @@ main .sec-head { max-width: none !important; margin-left: auto !important; margi
 /* 24.12 v106: видеоотзывы — одинокое видео в последнем ряду по центру (её правка): flex с переносом и центровкой */
 .reviews { display: flex; flex-wrap: wrap; justify-content: center; }
 .reviews .vrev { flex: 0 1 340px; min-width: 240px; }
+/* 24.12 v107: первый экран на компьютере — НА ВСЮ высоту экрана, картинка крупнее (её правка «должен покрывать весь экран») */
+@media (min-width: 900px) {
+  .hero { min-height: calc(100svh - 73px); display: grid; align-items: center; }
+  .hero .wrap { max-width: 1360px; width: 100%; padding-block: 16px; }
+  .hero-txt { min-height: calc(100svh - 73px - 32px); }
+  .hero h1 img { width: min(680px, 100%); }
+  .hero-art { width: min(720px, 100%, calc((100svh - 73px - 24px) / 1.05)); }
+}
 </style>
 
 <header class="top">
