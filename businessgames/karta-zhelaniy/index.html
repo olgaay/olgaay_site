@@ -619,6 +619,17 @@ main .sec-head { max-width: none !important; margin-left: auto !important; margi
   .hero h1 img { width: min(680px, 100%); }
   .hero-art { width: min(720px, 100%, calc((100svh - 73px - 24px) / 1.05)); }
 }
+/* 24.12 v108: «Хочу подарить» — по центру под сертификатом (условия остаются слева) */
+@media (min-width: 821px) { #podarok .gift-btn-row { max-width: 520px; display: flex; justify-content: center; } }
+/* 24.12 v108: «О ведущей» — иконки соцсетей и «Подробнее обо мне» по центру; футер — кнопки Instagram/Telegram (и на мобильном) */
+.soc-icons { justify-content: center; }
+.ved2-body > div:last-child { text-align: center; }
+.ved2-name { text-align: center; }
+.foot > .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding-block: 18px !important; }
+.foot .foot-soc { margin: 0; gap: 12px; }
+.foot .foot-soc a { width: 42px; height: 42px; color: #2a1238; }
+.foot .foot-soc svg { width: 22px; height: 22px; }
+@media (max-width: 859px) { .foot > .wrap { flex-direction: column-reverse; justify-content: center; text-align: center; } }
 </style>
 
 <header class="top">
@@ -760,7 +771,7 @@ main .sec-head { max-width: none !important; margin-left: auto !important; margi
         <h2 id="gift-h">Подарите <span class="gold">волшебство</span></h2>
         <p>Сертификат на&nbsp;игру «Карта желаний. Сказочный метод»&nbsp;— подарок, который не&nbsp;пылится на&nbsp;полке, а&nbsp;помогает близкому человеку весь год идти к&nbsp;своему главному желанию</p>
         <img class="gift-cert" src="img/cert_preview.jpg" alt="Подарочный сертификат «Карта желаний. Сказочный метод»" width="1100" height="778" loading="lazy">
-        <a class="button btn-orange" href="https://t.me/Olga_peri?text=%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BE%D0%B1%D1%80%D0%B5%D1%81%D1%82%D0%B8%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D0%B8%D0%B3%D1%80%D1%83%20%C2%AB%D0%9A%D0%B0%D1%80%D1%82%D0%B0%20%D0%B6%D0%B5%D0%BB%D0%B0%D0%BD%D0%B8%D0%B9%C2%BB" target="_blank" rel="noopener">Хочу подарить</a>
+        <div class="gift-btn-row"><a class="button btn-orange" href="https://t.me/Olga_peri?text=%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BE%D0%B1%D1%80%D0%B5%D1%81%D1%82%D0%B8%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BD%D0%B0%20%D0%B8%D0%B3%D1%80%D1%83%20%C2%AB%D0%9A%D0%B0%D1%80%D1%82%D0%B0%20%D0%B6%D0%B5%D0%BB%D0%B0%D0%BD%D0%B8%D0%B9%C2%BB" target="_blank" rel="noopener">Хочу подарить</a></div>
         <p class="gift-terms"><b>Условия использования:</b><br>Срок действия сертификата&nbsp;— 6&nbsp;месяцев.<br>При невозможности попасть на&nbsp;ближайшую игру, человек может принять участие в&nbsp;любой другой проводимой ведущей игре на&nbsp;выбор, в&nbsp;живом формате или онлайн.<br>Предварительная запись обязательна</p>
       </div>
     </div>
@@ -894,6 +905,7 @@ main .sec-head { max-width: none !important; margin-left: auto !important; margi
 <footer class="foot">
   <div class="wrap">
     <span>© 2026 OLGA AY. Все права защищены.</span>
+    <div class="soc-icons foot-soc" aria-label="Мои соцсети"><a href="https://t.me/Olga_peri" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.5zM9.4 14.6l9-5.7c.4-.3.8-.1.5.2l-7.7 7-.3 3.3-1.5-4.8z"/></svg></a><a href="https://www.instagram.com/olga_peri/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a></div>
   </div>
 </footer>
 <script>
